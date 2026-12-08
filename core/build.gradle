@@ -2,6 +2,10 @@
 eclipse.project.name = appName + '-core'
 
 dependencies {
+  testImplementation platform('org.junit:junit-bom:5.10.0')
+  testImplementation 'org.junit.jupiter:junit-jupiter'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
   api "com.badlogicgames.ashley:ashley:$ashleyVersion"
   api "com.badlogicgames.box2dlights:box2dlights:$box2dlightsVersion"
   api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
@@ -10,14 +14,10 @@ dependencies {
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
   api "com.github.tommyettinger:anim8-gdx:$anim8Version"
   implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
-  implementation"org.junit.jupiter:junit-jupiter-api:5.5.1"
   implementation "com.badlogicgames.gdx:gdx-tools:$gdxVersion"
   implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
   implementation "com.badlogicgames.gdx:gdx:1.13.0"
 
-  testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
-  implementation 'org.mockito:mockito-core:5.5.0'
-  implementation 'org.mockito:mockito-junit-jupiter:5.5.0'
 
   // FreeType for font rendering
   implementation "com.badlogicgames.gdx:gdx-freetype:1.13.0"
@@ -32,5 +32,13 @@ dependencies {
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
 
+  }
+}
+
+test {
+  useJUnitPlatform()
+  testLogging {
+    events 'passed', 'failed', 'skipped'
+    exceptionFormat 'full'
   }
 }

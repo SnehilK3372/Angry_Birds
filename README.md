@@ -10,10 +10,13 @@
 ![libGDX](https://img.shields.io/badge/libGDX-1.13.0-E74A45?style=for-the-badge)
 ![Box2D](https://img.shields.io/badge/Physics-Box2D-4CAF50?style=for-the-badge)
 ![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+[![CI](https://github.com/SnehilK3372/Angry_Birds/actions/workflows/ci.yml/badge.svg)](https://github.com/SnehilK3372/Angry_Birds/actions/workflows/ci.yml)
 
 <img src="docs/screenshots/demo.gif" alt="Gameplay demo" width="640">
 
 </div>
+
+**My role:** I built the whole game myself: physics, levels, birds, pigs, blocks, screens and saving. It was a course project at IIIT Delhi, submitted as a group of two.
 
 ## ✨ Features
 
@@ -64,10 +67,19 @@ You can also run `Lwjgl3Launcher` directly from your IDE. To build a runnable ja
 3. **Drag** the bird back from the slingshot and **release** to launch.
 4. Knock out every pig to win. Use the ⏸️ button to pause, restart or exit.
 
+## 🧪 Tests
+
+```bash
+./gradlew core:test
+```
+
+Unit tests cover the collision damage rules (who takes damage, how much, in either contact order) and the damage-stage logic that picks a pig's or block's cracked texture. Writing them found a bug: the stage checks ran mildest-first in an if/else-if chain, so the most damaged textures could never appear. CI runs the tests and builds the desktop jar on every push.
+
 ## 🗂️ Project structure
 
 ```text
 core/     Game logic shared by all platforms (screens, levels, birds, pigs, blocks)
+core/src/test/   Unit tests (JUnit 5)
 lwjgl3/   Desktop launcher (LWJGL3)
 assets/   Sprites, backgrounds, fonts and UI
 ```
